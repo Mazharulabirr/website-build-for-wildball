@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Wildball</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="prefetch" href="index_Version2.html">
+    <link rel="prefetch" href="about.html">
+    <link rel="prefetch" href="contact.html">
+    <link rel="stylesheet" href="styles_Version2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* Products Page Hero */
+        .products-hero {
+            position: relative;
+            margin-top: 80px;
+            padding: 80px 20px 50px;
+            background: #1A0A04;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .products-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .products-hero canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .products-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .products-hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.3s forwards;
+        }
+
+        .products-hero-content p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.15rem;
+            max-width: 550px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .products-hero-breadcrumb {
+            margin-top: 1.5rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .products-hero-breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .products-hero-breadcrumb a:hover {
+            color: var(--secondary-color);
+        }
+
+        .products-hero-breadcrumb span {
+            margin: 0 0.5rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        @keyframes heroFadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Products Main Section */
+        .products-main {
+            padding: 3rem 0 4rem;
+            background: var(--body-bg);
+            min-height: 60vh;
+        }
+
+        .products-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Search & Filter Bar */
+        .products-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .products-search {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .products-search input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--dark-text);
+            transition: all 0.3s ease;
+        }
+
+        .products-search input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.15);
+        }
+
+        .products-search i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted-text);
+        }
+
+        .products-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .products-filters select {
+            padding: 0.9rem 2.5rem 0.9rem 1rem;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--input-bg);
+            color: var(--dark-text);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            transition: all 0.3s ease;
+        }
+
+        .products-filters select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Category Pills */
+        .products-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-pill {
+            padding: 0.6rem 1.25rem;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-pill:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .category-pill.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .category-pill i {
+            margin-right: 0.4rem;
+        }
+
+        /* Products Count */
+        .products-count {
+            color: var(--muted-text);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .products-count strong {
+            color: var(--primary-color);
+        }
+
+        /* Products Grid */
+        .products-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Product Card */
+        .product-card-full {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card-full:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 140, 0, 0.2);
+        }
+
+        .product-card-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--card-bg) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-card-image .product-emoji {
+            font-size: 5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card-full:hover .product-emoji {
+            transform: scale(1.1);
+        }
+
+        .product-card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .product-card-badge.sale {
+            background: #e74c3c;
+        }
+
+        .product-card-badge.new {
+            background: #27ae60;
+        }
+
+        .product-card-stock {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 50px;
+        }
+
+        .product-card-stock.in-stock {
+            background: rgba(39, 174, 96, 0.15);
+            color: #27ae60;
+        }
+
+        .product-card-stock.low-stock {
+            background: rgba(241, 196, 15, 0.15);
+            color: #f1c40f;
+        }
+
+        .product-card-stock.out-of-stock {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+        }
+
+        .product-card-body {
+            padding: 1.25rem;
+        }
+
+        .product-card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        .product-card-body .product-desc {
+            color: var(--muted-text);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-card-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .product-card-price .original-price {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+            font-weight: 400;
+        }
+
+        .product-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .product-card-rating i {
+            color: #f1c40f;
+            font-size: 0.8rem;
+        }
+
+        .product-card-rating span {
+            color: var(--muted-text);
+            font-size: 0.8rem;
+            margin-left: 0.25rem;
+        }
+
+        .product-card-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-add-to-cart {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .btn-add-to-cart:hover {
+            background: #e67e00;
+            transform: scale(1.02);
+        }
+
+        .btn-add-to-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-add-to-cart.added {
+            background: #27ae60;
+        }
+
+        .btn-buy-now-full {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .btn-buy-now-full:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .btn-buy-now-full:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-wishlist {
+            width: 48px;
+            height: 48px;
+            background: var(--light-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--muted-text);
+        }
+
+        .btn-wishlist:hover {
+            border-color: #e74c3c;
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .btn-wishlist.active {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        /* Empty State */
+        .products-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--muted-text);
+        }
+
+        .products-empty i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .products-empty h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-text);
+        }
+
+        /* Load More Button */
+        .load-more-wrapper {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-load-more {
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-load-more:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .products-toolbar {
+                flex-direction: column;
+            }
+
+            .products-filters {
+                width: 100%;
+            }
+
+            .products-filters select {
+                flex: 1;
+            }
+
+            .products-grid-full {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index_Version2.html" class="logo" id="logoLink" style="text-decoration:none;">
+                <i class="fas fa-basketball"></i>
+                <span>WILDBALL</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index_Version2.html#home" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Cart Icon -->
+                <button class="btn-cart-icon" id="cartIconBtn" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <!-- Login/Profile Button -->
+                <div class="auth-btn-wrapper" id="authBtnWrapper">
+                    <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+                </div>
+                <!-- User Profile (shown when logged in) -->
+                <div class="user-profile-btn" id="userProfileBtn" style="display:none;">
+                    <button class="btn-user" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userDisplayName">User</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header" id="dropdownHeader">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <p class="dropdown-name" id="dropdownName">User</p>
+                                <p class="dropdown-role" id="dropdownRole">Customer</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="dashboardLink" style="display:none;">
+                            <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                        </a>
+                        <a href="#" class="dropdown-item" id="ordersLink">
+                            <i class="fas fa-shopping-bag"></i> My Orders
+                        </a>
+                        <a href="#" class="dropdown-item" id="settingsLink">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun theme-toggle-icon sun-icon"></i>
+                    <i class="fas fa-moon theme-toggle-icon moon-icon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Hero -->
+    <section class="products-hero">
+        <canvas id="productsParticles"></canvas>
+        <div class="products-hero-content">
+            <h1><i class="fas fa-basketball"></i> Our Products</h1>
+            <p>Premium basketball gear for champions</p>
+            <div class="products-hero-breadcrumb">
+                <a href="index_Version2.html">Home</a>
+                <span>/</span>
+                <span>Products</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Main Section -->
+    <section class="products-main">
+        <div class="products-wrapper">
+            <!-- Search & Filter Toolbar -->
+            <div class="products-toolbar">
+                <div class="products-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="productSearch" placeholder="Search products...">
+                </div>
+                <div class="products-filters">
+                    <select id="productSort">
+                        <option value="default">Sort by</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-az">Name: A to Z</option>
+                        <option value="name-za">Name: Z to A</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                    <select id="productStock">
+                        <option value="all">All Products</option>
+                        <option value="in-stock">In Stock</option>
+                        <option value="out-of-stock">Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="products-categories">
+                <button class="category-pill active" data-category="all">
+                    <i class="fas fa-th"></i> All
+                </button>
+                <button class="category-pill" data-category="shoes">
+                    <i class="fas fa-shoe-prints"></i> Shoes
+                </button>
+                <button class="category-pill" data-category="basketballs">
+                    <i class="fas fa-basketball"></i> Basketballs
+                </button>
+                <button class="category-pill" data-category="apparel">
+                    <i class="fas fa-tshirt"></i> Apparel
+                </button>
+                <button class="category-pill" data-category="accessories">
+                    <i class="fas fa-ring"></i> Accessories
+                </button>
+                <button class="category-pill" data-category="equipment">
+                    <i class="fas fa-dumbbell"></i> Equipment
+                </button>
+            </div>
+
+            <!-- Products Count -->
+            <div class="products-count" id="productsCount">
+                Showing <strong>12</strong> products
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid-full" id="productsGrid">
+                <!-- Products will be rendered here by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="products-empty" id="productsEmpty" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-wrapper" id="loadMoreWrapper">
+                <button class="btn-load-more" id="btnLoadMore">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3><i class="fas fa-basketball"></i> WILDBALL</h3>
+                <p>Premium basketball gear for street and professional players. Elevate your game with our carefully curated collection.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index_Version2.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Basketball Street, Sports City</p>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> info@wildball.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wildball. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;">Developed by Mazharul Abir</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer (copied from main page) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h2><i class="fas fa-shopping-cart"></i> Cart</h2>
+            <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-checkout" id="btnCheckout">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal" style="display:none;">
+        <div class="modal-content auth-modal-content">
+            <button class="modal-close" id="authModalClose">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab">Login</button>
+                <button class="auth-tab" id="registerTab">Register</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="input-group"><label>Email</label><input type="email" id="loginEmail" required></div>
+                <div class="input-group"><label>Password</label><input type="password" id="loginPassword" required></div>
+                <button type="submit" class="btn-auth">Login</button>
+                <p class="auth-error" id="loginError" style="display:none;"></p>
+            </form>
+            <form id="registerForm" class="auth-form" style="display:none;">
+                <div class="input-group"><label>Full Name</label><input type="text" id="registerName" required></div>
+                <div class="input-group"><label>Email</label><input type="email" id="registerEmail" required></div>
+                <div class="input-group"><label>Password</label><input type="password" id="registerPassword" required></div>
+                <div class="input-group"><label>Confirm Password</label><input type="password" id="registerConfirm" required></div>
+                <button type="submit" class="btn-auth">Register</button>
+                <p class="auth-error" id="registerError" style="display:none;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal" style="display:none;">
+        <div class="modal-content checkout-modal-content">
+            <button class="modal-close" id="checkoutModalClose">&times;</button>
+            <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+            <div class="checkout-order-summary" id="checkoutSummary"></div>
+            <form id="checkoutForm">
+                <div class="input-group"><label>Full Name</label><input type="text" id="checkoutName" required></div>
+                <div class="input-group"><label>Email</label><input type="email" id="checkoutEmail" required></div>
+                <div class="input-group"><label>Phone</label><input type="tel" id="checkoutPhone" required></div>
+                <div class="input-group"><label>Address</label><textarea id="checkoutAddress" rows="2" required></textarea></div>
+                <div class="checkout-row">
+                    <div class="input-group"><label>City</label><input type="text" id="checkoutCity" required></div>
+                    <div class="input-group"><label>ZIP</label><input type="text" id="checkoutZip" required></div>
+                </div>
+                <div class="checkout-total"><span>Order Total:</span><span id="checkoutTotal">$0.00</span></div>
+                <button type="submit" class="btn-auth btn-place-order">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="success-overlay" id="orderSuccessModal" style="display:none;">
+        <div class="success-modal">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with Wildball</p>
+            <div class="success-details" id="successDetails"></div>
+            <button class="btn-auth" id="successCloseBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script_Version2.js"></script>
+    <script>
+    // Products Page Logic
+    (function() {
+        // Product data
+        const productsData = [
+            { id: 1, name: 'Pro Performance Shoes', category: 'shoes', price: 129.99, originalPrice: 159.99, emoji: '👟', badge: 'Sale', stock: 25, rating: 5, reviews: 245, desc: 'Elite basketball shoes with superior cushioning and ankle support' },
+            { id: 2, name: 'Official Game Ball', category: 'basketballs', price: 49.99, emoji: '🏀', badge: 'Best Seller', stock: 50, rating: 4.5, reviews: 512, desc: 'Professional-grade basketball approved for tournament play' },
+            { id: 3, name: 'Performance Jersey', category: 'apparel', price: 59.99, emoji: '👕', badge: 'Hot', stock: 30, rating: 5, reviews: 189, desc: 'Moisture-wicking athletic wear for maximum comfort and style' },
+            { id: 4, name: 'Training Shorts', category: 'apparel', price: 39.99, emoji: '🩳', stock: 45, rating: 4, reviews: 98, desc: 'Breathable shorts designed for intense training sessions' },
+            { id: 5, name: 'Street Ball Classic', category: 'basketballs', price: 34.99, emoji: '🏀', stock: 60, rating: 4.5, reviews: 234, desc: 'Durable outdoor basketball for street courts' },
+            { id: 6, name: 'Pro Knee Pads', category: 'accessories', price: 29.99, emoji: '🦵', badge: 'New', stock: 40, rating: 4, reviews: 67, desc: 'Premium knee protection for aggressive play' },
+            { id: 7, name: 'Compression Arm Sleeve', category: 'accessories', price: 19.99, emoji: '💪', stock: 100, rating: 4.5, reviews: 156, desc: 'Supportive compression sleeve for enhanced performance' },
+            { id: 8, name: 'Youth Training Ball', category: 'basketballs', price: 24.99, emoji: '🏀', stock: 35, rating: 4, reviews: 89, desc: 'Size 5 basketball perfect for young players' },
+            { id: 9, name: 'Court Grip Shoes', category: 'shoes', price: 99.99, emoji: '👟', stock: 20, rating: 4.5, reviews: 178, desc: 'Maximum grip for indoor courts' },
+            { id: 10, name: 'Hooded Sweatshirt', category: 'apparel', price: 69.99, emoji: '🧥', badge: 'New', stock: 25, rating: 5, reviews: 112, desc: 'Warm and stylish hoodie for pre-game warmups' },
+            { id: 11, name: 'Sports Headband', category: 'accessories', price: 14.99, emoji: '🎀', stock: 80, rating: 4, reviews: 203, desc: 'Absorbent headband to keep sweat out of your eyes' },
+            { id: 12, name: 'Basketball Net', category: 'equipment', price: 22.99, emoji: '🥅', stock: 55, rating: 4.5, reviews: 134, desc: 'Heavy-duty replacement net for outdoor hoops' },
+            { id: 13, name: 'Pump & Needle Set', category: 'equipment', price: 12.99, emoji: '💨', stock: 100, rating: 4, reviews: 267, desc: 'Essential ball inflation kit' },
+            { id: 14, name: 'Elite High-Tops', category: 'shoes', price: 149.99, emoji: '👟', badge: 'Premium', stock: 15, rating: 5, reviews: 89, desc: 'Top-tier ankle support and comfort' },
+            { id: 15, name: 'Training Cone Set', category: 'equipment', price: 19.99, emoji: '🔶', stock: 40, rating: 4, reviews: 78, desc: '12-piece cone set for agility training' },
+            { id: 16, name: 'Portable Hoop System', category: 'equipment', price: 299.99, originalPrice: 349.99, emoji: '🏀', badge: 'Sale', stock: 8, rating: 4.5, reviews: 45, desc: 'Adjustable portable basketball hoop' },
+            { id: 17, name: 'Grip Tape Pack', category: 'accessories', price: 9.99, emoji: '🎗️', stock: 0, rating: 4, reviews: 156, desc: 'Enhanced ball grip tape' },
+            { id: 18, name: 'Basketball Bag', category: 'accessories', price: 34.99, emoji: '🎒', stock: 30, rating: 4.5, reviews: 123, desc: 'Durable bag with ball compartment' },
+        ];
+
+        const productsGrid = document.getElementById('productsGrid');
+        const productsCount = document.getElementById('productsCount');
+        const productsEmpty = document.getElementById('productsEmpty');
+        const searchInput = document.getElementById('productSearch');
+        const sortSelect = document.getElementById('productSort');
+        const stockSelect = document.getElementById('productStock');
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+        const btnLoadMore = document.getElementById('btnLoadMore');
+
+        let currentCategory = 'all';
+        let displayCount = 12;
+
+        function getFilteredProducts() {
+            let products = [...productsData];
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const sortValue = sortSelect.value;
+            const stockValue = stockSelect.value;
+
+            // Filter by category
+            if (currentCategory !== 'all') {
+                products = products.filter(p => p.category === currentCategory);
+            }
+
+            // Filter by search
+            if (searchTerm) {
+                products = products.filter(p =>
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.desc.toLowerCase().includes(searchTerm) ||
+                    p.category.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Filter by stock
+            if (stockValue === 'in-stock') {
+                products = products.filter(p => p.stock > 0);
+            } else if (stockValue === 'out-of-stock') {
+                products = products.filter(p => p.stock <= 0);
+            }
+
+            // Sort
+            switch (sortValue) {
+                case 'price-low': products.sort((a, b) => a.price - b.price); break;
+                case 'price-high': products.sort((a, b) => b.price - a.price); break;
+                case 'name-az': products.sort((a, b) => a.name.localeCompare(b.name)); break;
+                case 'name-za': products.sort((a, b) => b.name.localeCompare(a.name)); break;
+                case 'rating': products.sort((a, b) => b.rating - a.rating); break;
+            }
+
+            return products;
+        }
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
+            const toShow = filtered.slice(0, displayCount);
+
+            productsCount.innerHTML = `Showing <strong>${toShow.length}</strong> of <strong>${filtered.length}</strong> products`;
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = '';
+                productsEmpty.style.display = 'block';
+                loadMoreWrapper.style.display = 'none';
+                return;
+            }
+
+            productsEmpty.style.display = 'none';
+            loadMoreWrapper.style.display = toShow.length < filtered.length ? 'block' : 'none';
+
+            productsGrid.innerHTML = toShow.map(product => {
+                const stockStatus = product.stock <= 0 ? 'out-of-stock' : product.stock <= 10 ? 'low-stock' : 'in-stock';
+                const stockLabel = product.stock <= 0 ? 'Out of Stock' : product.stock <= 10 ? `Only ${product.stock} left` : 'In Stock';
+                const isOutOfStock = product.stock <= 0;
+
+                let badgeClass = '';
+                if (product.badge === 'Sale') badgeClass = 'sale';
+                else if (product.badge === 'New') badgeClass = 'new';
+
+                const ratingStars = Array(5).fill(0).map((_, i) => {
+                    if (i < Math.floor(product.rating)) return '<i class="fas fa-star"></i>';
+                    else if (i < product.rating) return '<i class="fas fa-star-half-alt"></i>';
+                    else return '<i class="far fa-star"></i>';
+                }).join('');
+
+                return `
+                    <div class="product-card-full" data-product-id="${product.id}">
+                        <div class="product-card-image">
+                            <span class="product-emoji">${product.emoji}</span>
+                            ${product.badge ? `<span class="product-card-badge ${badgeClass}">${product.badge}</span>` : ''}
+                            <span class="product-card-stock ${stockStatus}">${stockLabel}</span>
+                        </div>
+                        <div class="product-card-body">
+                            <h3>${product.name}</h3>
+                            <p class="product-desc">${product.desc}</p>
+                            <div class="product-card-meta">
+                                <span class="product-card-price">
+                                    $${product.price.toFixed(2)}
+                                    ${product.originalPrice ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                                </span>
+                                <div class="product-card-rating">
+                                    ${ratingStars}
+                                    <span>(${product.reviews})</span>
+                                </div>
+                            </div>
+                            <div class="product-card-actions">
+                                <button class="btn-add-to-cart" data-id="${product.id}" ${isOutOfStock ? 'disabled' : ''}>
+                                    <i class="fas ${isOutOfStock ? 'fa-ban' : 'fa-cart-plus'}"></i>
+                                    ${isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
+                                </button>
+                                <button class="btn-buy-now-full" data-id="${product.id}" ${isOutOfStock ? 'disabled' : ''}>
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                                <button class="btn-wishlist" data-id="${product.id}">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Wire up add to cart
+            document.querySelectorAll('.btn-add-to-cart:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    const product = productsData.find(p => p.id === productId);
+                    if (!product) return;
+
+                    // Use global cart functions if available
+                    if (typeof getCart === 'function' && typeof saveCart === 'function') {
+                        const cart = getCart();
+                        const existing = cart.find(item => item.id === product.id);
+                        if (existing) {
+                            existing.qty++;
+                        } else {
+                            cart.push({ id: product.id, name: product.name, price: product.price, emoji: product.emoji, qty: 1 });
+                        }
+                        saveCart(cart);
+                        if (typeof updateCartBadge === 'function') updateCartBadge();
+                    }
+
+                    // Button animation
+                    btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    btn.classList.add('added');
+                    setTimeout(() => {
+                        btn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+                        btn.classList.remove('added');
+                    }, 1500);
+                });
+            });
+
+            // Wire up Buy Now
+            document.querySelectorAll('.btn-buy-now-full:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = parseInt(btn.dataset.id);
+                    const product = productsData.find(p => p.id === productId);
+                    if (!product) return;
+
+                    // Clear cart and add only this product
+                    if (typeof saveCart === 'function') {
+                        const cartItem = { id: product.id, name: product.name, price: product.price, emoji: product.emoji, qty: 1 };
+                        saveCart([cartItem]);
+                        if (typeof updateCartBadge === 'function') updateCartBadge();
+                    }
+
+                    // Open checkout if available, otherwise redirect to main page
+                    if (typeof openCheckout === 'function') {
+                        openCheckout();
+                    } else {
+                        window.location.href = 'index_Version2.html#checkout';
+                    }
+                });
+            });
+
+            // Wishlist toggle
+            document.querySelectorAll('.btn-wishlist').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.classList.toggle('active');
+                    const icon = btn.querySelector('i');
+                    icon.classList.toggle('far');
+                    icon.classList.toggle('fas');
+                });
+            });
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', () => {
+            displayCount = 12;
+            renderProducts();
+        });
+
+        sortSelect.addEventListener('change', renderProducts);
+        stockSelect.addEventListener('change', renderProducts);
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                categoryPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                currentCategory = pill.dataset.category;
+                displayCount = 12;
+                renderProducts();
+            });
+        });
+
+        btnLoadMore.addEventListener('click', () => {
+            displayCount += 6;
+            renderProducts();
+        });
+
+        // Initial render
+        renderProducts();
+    })();
+
+    // SPA-style instant navigation
+    (function() {
+        var cache = {};
+        ['contact.html','index_Version2.html','about.html','products.html'].forEach(function(url) {
+            fetch(url, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[url]=html;}).catch(function(){});
+        });
+        document.addEventListener('mouseover', function(e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+            var base = href.split('#')[0];
+            if (!base || cache[base]) return;
+            if (base.includes('://') && !base.includes(window.location.host)) return;
+            fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[base]=html;}).catch(function(){});
+        });
+        document.addEventListener('click', function(e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href) return;
+            if (href.startsWith('#') || href.startsWith('javascript') || link.target === '_blank') return;
+            if (href.includes('://') && !href.includes(window.location.host)) return;
+            e.preventDefault();
+            var base = href.split('#')[0];
+            var hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+            function swapPage(html) {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(html, 'text/html');
+                document.title = doc.title;
+                document.querySelectorAll('style[data-spa-injected]').forEach(function(s){s.remove();});
+                doc.head.querySelectorAll('style').forEach(function(s){
+                    var ns = document.createElement('style');
+                    ns.textContent = s.textContent;
+                    ns.setAttribute('data-spa-injected','1');
+                    document.head.appendChild(ns);
+                });
+                document.body.innerHTML = doc.body.innerHTML;
+                document.body.className = doc.body.className;
+                var newTheme = doc.documentElement.getAttribute('data-theme');
+                if (newTheme) document.documentElement.setAttribute('data-theme', newTheme);
+                var saved = localStorage.getItem('wildball-theme');
+                if (saved) document.documentElement.setAttribute('data-theme', saved);
+                history.pushState(null, document.title, href);
+                var scripts = Array.from(document.body.querySelectorAll('script'));
+                var scriptPromises = [];
+                scripts.forEach(function(old) {
+                    if (old.src) {
+                        scriptPromises.push({type:'external', src: old.getAttribute('src'), el: old});
+                    } else {
+                        scriptPromises.push({type:'inline', code: old.textContent, el: old});
+                    }
+                });
+                function runScriptsSequentially(list, idx, onDone) {
+                    if (idx >= list.length) { if (onDone) onDone(); return; }
+                    var item = list[idx];
+                    if (item.type === 'external') {
+                        fetch(item.src, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(code){
+                            try { (new Function(code))(); } catch(e) { console.error('Script exec error:', e); }
+                            runScriptsSequentially(list, idx+1, onDone);
+                        }).catch(function(){ runScriptsSequentially(list, idx+1, onDone); });
+                    } else {
+                        try { (new Function(item.code))(); } catch(e) { console.error('Inline script exec error:', e); }
+                        runScriptsSequentially(list, idx+1, onDone);
+                    }
+                }
+                runScriptsSequentially(scriptPromises, 0, function() {
+                    if (hash) {
+                        var el = document.querySelector(hash);
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'auto' });
+                    }
+                });
+            }
+            if (cache[base]) {
+                swapPage(cache[base]);
+            } else {
+                fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
+                    cache[base] = html;
+                    swapPage(html);
+                }).catch(function(err){ console.error('SPA fetch failed:', err); window.location.href = href; });
+            }
+        });
+        window.addEventListener('popstate', function() {
+            var base = window.location.pathname.split('/').pop() || 'index_Version2.html';
+            if (cache[base]) {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(cache[base], 'text/html');
+                document.title = doc.title;
+                document.body.innerHTML = doc.body.innerHTML;
+                var scripts = Array.from(document.body.querySelectorAll('script'));
+                scripts.forEach(function(old) {
+                    if (!old.src) { try { (new Function(old.textContent))(); } catch(e) {} }
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

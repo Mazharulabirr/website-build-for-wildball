@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildball - Premium Basketball Gear</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="prefetch" href="contact.html">
+    <link rel="prefetch" href="about.html">
+    <link rel="stylesheet" href="styles_Version2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" id="logoLink" style="text-decoration:none;">
+                <i class="fas fa-basketball"></i>
+                <span>WILDBALL</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" id="navHomeLink">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Cart Icon -->
+                <button class="btn-cart-icon" id="cartIconBtn" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <!-- Login/Profile Button -->
+                <div class="auth-btn-wrapper" id="authBtnWrapper">
+                    <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+                </div>
+                <!-- User Profile (shown when logged in) -->
+                <div class="user-profile-btn" id="userProfileBtn" style="display:none;">
+                    <button class="btn-user" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userDisplayName">User</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header" id="dropdownHeader">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <p class="dropdown-name" id="dropdownName">User</p>
+                                <p class="dropdown-role" id="dropdownRole">Customer</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="dashboardLink" style="display:none;">
+                            <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                        </a>
+                        <a href="#" class="dropdown-item" id="ordersLink">
+                            <i class="fas fa-shopping-bag"></i> My Orders
+                        </a>
+                        <a href="#" class="dropdown-item" id="settingsLink">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun theme-toggle-icon sun-icon"></i>
+                    <i class="fas fa-moon theme-toggle-icon moon-icon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-geometric-shapes">
+            <div class="shape-1"></div>
+            <div class="shape-2"></div>
+            <div class="shape-3"></div>
+            <div class="shape-4"></div>
+            <div class="shape-5"></div>
+        </div>
+        
+        <!-- Animated Particles -->
+        <canvas id="heroParticles" class="hero-particles"></canvas>
+        
+        <!-- Hero Content Container -->
+        <div class="hero-content-container">
+            <div class="hero-text">
+                <h1 class="hero-title">Basketball Lovers</h1>
+                <p class="hero-description">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn-hero-primary" id="heroShopNow">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    <a href="#features" class="btn-hero-secondary">Explore More <i class="fas fa-basketball"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Image Container -->
+        <div class="hero-image-container">
+            <img src="images/hero1.png" alt="Basketball Player" class="hero-image">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Wildball?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Premium Quality</h3>
+                    <p>Crafted with the finest materials for durability and performance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightning-bolt"></i>
+                    </div>
+                    <h3>High Performance</h3>
+                    <p>Engineered to enhance your speed, agility, and court control</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Pro-Tested</h3>
+                    <p>Used and trusted by professional basketball players worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder basketball-shoes"></div>
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pro Performance Shoes</h3>
+                        <p>Elite basketball shoes with superior cushioning and ankle support</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(245 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">$129.99</span>
+                        </div>
+                        <div class="product-btn-group">
+                            <button class="btn btn-add-cart">Add to Cart</button>
+                            <button class="btn btn-buy-now">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder basketball-ball"></div>
+                        <span class="product-badge">Best Seller</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Official Game Ball</h3>
+                        <p>Professional-grade basketball approved for tournament play</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(512 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">$49.99</span>
+                        </div>
+                        <div class="product-btn-group">
+                            <button class="btn btn-add-cart">Add to Cart</button>
+                            <button class="btn btn-buy-now">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder basketball-jersey"></div>
+                        <span class="product-badge">Hot</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Performance Jersey</h3>
+                        <p>Moisture-wicking athletic wear for maximum comfort and style</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(189 reviews)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price">$59.99</span>
+                        </div>
+                        <div class="product-btn-group">
+                            <button class="btn btn-add-cart">Add to Cart</button>
+                            <button class="btn btn-buy-now">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2 class="section-title">Street Legends</h2>
+                <p class="testimonials-subtitle">What our athletes say about Wildball</p>
+            </div>
+            
+            <div class="testimonials-carousel">
+                <div class="testimonials-track">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="testimonial-icon">✓</span>
+                        </div>
+                        <p class="testimonial-text">Wildball gear has completely transformed my game. The quality is unmatched and the performance is incredible. Highly recommend to any serious player.</p>
+                        <div class="testimonial-author">
+                            <h4>Marcus Johnson</h4>
+                            <p>Pro Basketball Player</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="testimonial-icon">✓</span>
+                        </div>
+                        <p class="testimonial-text">Best investment I've made in my basketball career. The shoes provide amazing comfort and support during intense games. Will definitely buy again!</p>
+                        <div class="testimonial-author">
+                            <h4>Alex Rivera</h4>
+                            <p>College Athlete</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="testimonial-icon">✓</span>
+                        </div>
+                        <p class="testimonial-text">The customer service at Wildball is exceptional. They helped me find the perfect gear for my needs. Great products at reasonable prices!</p>
+                        <div class="testimonial-author">
+                            <h4>James Chen</h4>
+                            <p>Basketball Coach</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="testimonial-icon">✓</span>
+                        </div>
+                        <p class="testimonial-text">I've tried many brands, but Wildball stands out. The durability and design are excellent. Every player should experience this quality.</p>
+                        <div class="testimonial-author">
+                            <h4>Sarah Williams</h4>
+                            <p>Street Basketball Champion</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="testimonial-icon">✓</span>
+                        </div>
+                        <p class="testimonial-text">The ball control and grip quality of Wildball products is phenomenal. My shooting accuracy has improved significantly since I switched.</p>
+                        <div class="testimonial-author">
+                            <h4>Kevin Thompson</h4>
+                            <p>Amateur Athelte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-controls">
+                <button class="testimonial-nav prev-btn" aria-label="Previous testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="testimonial-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                    <span class="dot" data-index="3"></span>
+                    <span class="dot" data-index="4"></span>
+                </div>
+                <button class="testimonial-nav next-btn" aria-label="Next testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About Wildball</h2>
+                    <p>Founded in 2024, Wildball is dedicated to bringing premium basketball gear to players of all levels. We believe in quality, innovation, and the spirit of the game.</p>
+                    <p>Our mission is to empower athletes with equipment that not only performs at the highest level but also inspires them to push their limits and achieve greatness on the court.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h4>50K+</h4>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat">
+                            <h4>100%</h4>
+                            <p>Quality Guaranteed</p>
+                        </div>
+                        <div class="stat">
+                            <h4>24/7</h4>
+                            <p>Customer Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image-placeholder">
+                        <i class="fas fa-basketball"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Play Wild?</h2>
+            <p>Join thousands of athletes who've upgraded their game with Wildball</p>
+            <button class="btn btn-primary">Explore Now</button>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Get exclusive offers and basketball tips delivered to your inbox</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Wildball</h3>
+                    <p>Premium basketball gear for champions</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@wildball.com</p>
+                    <p>Phone: 1-800-WILDBALL</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wildball. All rights reserved.</p>
+                <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;">Developed by Mazharul Abir</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div class="auth-modal-overlay" id="authModal">
+        <div class="auth-modal">
+            <button class="auth-close" id="authClose">&times;</button>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <div class="auth-header">
+                    <i class="fas fa-basketball auth-logo"></i>
+                    <h2>Welcome Back</h2>
+                    <p>Login to your Wildball account</p>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button class="btn-auth" id="loginSubmit">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+                <div class="auth-message" id="loginMessage"></div>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-form" id="signupForm" style="display:none;">
+                <div class="auth-header">
+                    <i class="fas fa-basketball auth-logo"></i>
+                    <h2>Create Account</h2>
+                    <p>Join the Wildball community</p>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> Role</label>
+                    <select id="signupRole">
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button class="btn-auth" id="signupSubmit">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                <div class="auth-message" id="signupMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="admin-overlay" id="adminDashboard" style="display:none;">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                <button class="admin-close" id="adminClose">&times;</button>
+            </div>
+
+            <!-- Admin Stats -->
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3 id="totalOrders">0</h3>
+                    <p>Orders</p>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3 id="totalRevenue">$0</h3>
+                    <p>Revenue</p>
+                </div>
+                <div class="admin-stat-card">
+                    <i class="fas fa-box"></i>
+                    <h3 id="totalProducts">0</h3>
+                    <p>Products</p>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="admin-orders"><i class="fas fa-shopping-bag"></i> Orders</button>
+                <button class="admin-tab" data-tab="admin-products"><i class="fas fa-boxes"></i> Products</button>
+                <button class="admin-tab" data-tab="admin-invoices"><i class="fas fa-file-invoice"></i> Invoices</button>
+                <button class="admin-tab" data-tab="admin-users"><i class="fas fa-users-cog"></i> Users</button>
+            </div>
+
+            <div class="admin-tab-contents">
+                <!-- Orders Tab -->
+                <div class="admin-tab-content active" id="admin-orders">
+                    <div class="admin-section-header">
+                        <h3><i class="fas fa-shopping-bag"></i> Order Management</h3>
+                        <div class="admin-filter-bar">
+                            <select id="orderFilterStatus">
+                                <option value="all">All Status</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <input type="text" id="orderSearchInput" placeholder="Search order ID or customer...">
+                        </div>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="admin-empty" id="adminOrdersEmpty" style="display:none;">
+                        <i class="fas fa-inbox"></i>
+                        <p>No orders found</p>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="admin-tab-content" id="admin-products">
+                    <div class="admin-section-header">
+                        <h3><i class="fas fa-boxes"></i> Product & Stock Management</h3>
+                        <button class="btn-admin-action" id="addProductBtn"><i class="fas fa-plus"></i> Add Product</button>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                    <th>Sold</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Invoices Tab -->
+                <div class="admin-tab-content" id="admin-invoices">
+                    <div class="admin-section-header">
+                        <h3><i class="fas fa-file-invoice"></i> Invoice Management</h3>
+                        <div class="admin-filter-bar">
+                            <input type="text" id="invoiceSearchInput" placeholder="Search invoice ID or customer...">
+                        </div>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminInvoicesBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="admin-empty" id="adminInvoicesEmpty" style="display:none;">
+                        <i class="fas fa-file-alt"></i>
+                        <p>No invoices found</p>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div class="admin-tab-content" id="admin-users">
+                    <div class="admin-section-header">
+                        <h3><i class="fas fa-users"></i> Registered Users</h3>
+                    </div>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="admin-sub-overlay" id="productFormModal" style="display:none;">
+        <div class="admin-sub-modal">
+            <div class="admin-sub-header">
+                <h3 id="productFormTitle"><i class="fas fa-plus-circle"></i> Add Product</h3>
+                <button class="admin-close" id="productFormClose">&times;</button>
+            </div>
+            <div class="admin-sub-body">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productNameInput" placeholder="e.g. Pro Performance Shoes">
+                </div>
+                <div class="checkout-form-row">
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="productPriceInput" placeholder="129.99" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" id="productStockInput" placeholder="100" min="0">
+                    </div>
+                </div>
+                <div class="checkout-form-row">
+                    <div class="form-group">
+                        <label>Emoji Icon</label>
+                        <input type="text" id="productEmojiInput" placeholder="👟" maxlength="4">
+                    </div>
+                    <div class="form-group">
+                        <label>Badge</label>
+                        <select id="productBadgeInput">
+                            <option value="">None</option>
+                            <option value="New">New</option>
+                            <option value="Best Seller">Best Seller</option>
+                            <option value="Hot">Hot</option>
+                            <option value="Sale">Sale</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescInput" placeholder="Product description..." rows="3"></textarea>
+                </div>
+                <button class="btn-place-order" id="saveProductBtn"><i class="fas fa-save"></i> Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stock Update Modal -->
+    <div class="admin-sub-overlay" id="stockUpdateModal" style="display:none;">
+        <div class="admin-sub-modal" style="max-width:420px;">
+            <div class="admin-sub-header">
+                <h3><i class="fas fa-cubes"></i> Update Stock</h3>
+                <button class="admin-close" id="stockUpdateClose">&times;</button>
+            </div>
+            <div class="admin-sub-body">
+                <input type="hidden" id="stockProductId">
+                <div class="stock-update-product-info" id="stockProductInfo"></div>
+                <div class="stock-update-controls">
+                    <div class="stock-current">
+                        <span>Current Stock</span>
+                        <strong id="stockCurrentQty">0</strong>
+                    </div>
+                    <div class="stock-adjust">
+                        <label>Adjust Stock</label>
+                        <div class="stock-adjust-row">
+                            <button class="stock-adj-btn" id="stockMinus10">-10</button>
+                            <button class="stock-adj-btn" id="stockMinus1">-1</button>
+                            <input type="number" id="stockNewQty" min="0" value="0">
+                            <button class="stock-adj-btn" id="stockPlus1">+1</button>
+                            <button class="stock-adj-btn" id="stockPlus10">+10</button>
+                        </div>
+                    </div>
+                    <div class="stock-quick-set">
+                        <label>Quick Set</label>
+                        <div class="stock-quick-btns">
+                            <button class="stock-quick-btn" data-val="0">0</button>
+                            <button class="stock-quick-btn" data-val="25">25</button>
+                            <button class="stock-quick-btn" data-val="50">50</button>
+                            <button class="stock-quick-btn" data-val="100">100</button>
+                            <button class="stock-quick-btn" data-val="200">200</button>
+                            <button class="stock-quick-btn" data-val="500">500</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-place-order" id="saveStockBtn"><i class="fas fa-save"></i> Update Stock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Status Modal -->
+    <div class="admin-sub-overlay" id="orderStatusModal" style="display:none;">
+        <div class="admin-sub-modal" style="max-width:400px;">
+            <div class="admin-sub-header">
+                <h3><i class="fas fa-shipping-fast"></i> Update Order Status</h3>
+                <button class="admin-close" id="orderStatusClose">&times;</button>
+            </div>
+            <div class="admin-sub-body">
+                <input type="hidden" id="statusOrderId">
+                <p class="status-order-info" id="statusOrderInfo"></p>
+                <div class="form-group">
+                    <label>Select New Status</label>
+                    <div class="status-options">
+                        <label class="status-option">
+                            <input type="radio" name="newStatus" value="processing">
+                            <span class="status-label processing"><i class="fas fa-clock"></i> Processing</span>
+                        </label>
+                        <label class="status-option">
+                            <input type="radio" name="newStatus" value="shipped">
+                            <span class="status-label shipped"><i class="fas fa-truck"></i> Shipped</span>
+                        </label>
+                        <label class="status-option">
+                            <input type="radio" name="newStatus" value="delivered">
+                            <span class="status-label delivered"><i class="fas fa-check-circle"></i> Delivered</span>
+                        </label>
+                        <label class="status-option">
+                            <input type="radio" name="newStatus" value="cancelled">
+                            <span class="status-label cancelled"><i class="fas fa-times-circle"></i> Cancelled</span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-place-order" id="updateStatusBtn"><i class="fas fa-save"></i> Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Preview Modal -->
+    <div class="admin-sub-overlay" id="invoicePreviewModal" style="display:none;">
+        <div class="admin-sub-modal invoice-preview-modal">
+            <div class="admin-sub-header">
+                <h3><i class="fas fa-file-invoice"></i> Invoice Preview</h3>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button class="btn-admin-action" id="downloadInvoiceBtn"><i class="fas fa-download"></i> Download PDF</button>
+                    <button class="admin-close" id="invoicePreviewClose">&times;</button>
+                </div>
+            </div>
+            <div class="invoice-content" id="invoiceContent">
+                <!-- Invoice content rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+                <button class="cart-close" id="cartClose">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="cart-empty" id="cartEmpty">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p>Your cart is empty</p>
+                    <small>Add some products to get started!</small>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display:none;">
+                <div class="cart-subtotal">
+                    <span>Subtotal:</span>
+                    <span class="cart-total-price" id="cartTotalPrice">$0.00</span>
+                </div>
+                <div class="cart-tax">
+                    <span>Tax (5%):</span>
+                    <span id="cartTax">$0.00</span>
+                </div>
+                <div class="cart-grand-total">
+                    <span>Total:</span>
+                    <span id="cartGrandTotal">$0.00</span>
+                </div>
+                <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+                <button class="btn-clear-cart" id="clearCartBtn"><i class="fas fa-trash"></i> Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkoutOverlay" style="display:none;">
+        <div class="checkout-modal">
+            <div class="checkout-header">
+                <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+                <button class="checkout-close" id="checkoutClose">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Shipping Address</h3>
+                    <div class="form-group" id="checkoutEmailGroup">
+                        <label>Email <small style="color:var(--muted-text)">(for order updates)</small></label>
+                        <input type="email" id="checkoutEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="checkout-form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="checkoutName" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="checkoutPhone" placeholder="+880 1234567890">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="checkoutAddress" placeholder="123 Street, City">
+                    </div>
+                    <div class="checkout-form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="checkoutCity" placeholder="Dhaka">
+                        </div>
+                        <div class="form-group">
+                            <label>Zip Code</label>
+                            <input type="text" id="checkoutZip" placeholder="1200">
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-section">
+                    <h3><i class="fas fa-wallet"></i> Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <span class="payment-label"><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bkash">
+                            <span class="payment-label"><i class="fas fa-mobile-alt"></i> bKash</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <span class="payment-label"><i class="fas fa-credit-card"></i> Credit/Debit Card</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="checkout-section">
+                    <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                    <div class="checkout-order-items" id="checkoutOrderItems"></div>
+                    <div class="checkout-totals">
+                        <div class="checkout-total-row">
+                            <span>Subtotal</span>
+                            <span id="checkoutSubtotal">$0.00</span>
+                        </div>
+                        <div class="checkout-total-row">
+                            <span>Tax (5%)</span>
+                            <span id="checkoutTax">$0.00</span>
+                        </div>
+                        <div class="checkout-total-row">
+                            <span>Shipping</span>
+                            <span id="checkoutShipping">Free</span>
+                        </div>
+                        <div class="checkout-total-row grand">
+                            <span>Total</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-place-order" id="placeOrderBtn"><i class="fas fa-check-circle"></i> Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard Modal -->
+    <div class="customer-overlay" id="customerDashboard" style="display:none;">
+        <div class="customer-panel">
+            <div class="customer-header">
+                <h2><i class="fas fa-user-circle"></i> My Account</h2>
+                <button class="customer-close" id="customerClose">&times;</button>
+            </div>
+            <div class="customer-tabs">
+                <button class="customer-tab active" data-tab="orders"><i class="fas fa-shopping-bag"></i> My Orders</button>
+                <button class="customer-tab" data-tab="profile"><i class="fas fa-user-edit"></i> Profile</button>
+                <button class="customer-tab" data-tab="wishlist"><i class="fas fa-heart"></i> Wishlist</button>
+            </div>
+            <div class="customer-content">
+                <!-- Orders Tab -->
+                <div class="customer-tab-content active" id="ordersTab">
+                    <div class="orders-list" id="ordersList">
+                        <div class="orders-empty" id="ordersEmpty">
+                            <i class="fas fa-box-open"></i>
+                            <p>No orders yet</p>
+                            <small>Start shopping to see your orders here!</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Profile Tab -->
+                <div class="customer-tab-content" id="profileTab">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileName" placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profilePhone" placeholder="Your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <input type="text" id="profileAddress" placeholder="Your address">
+                            </div>
+                            <button class="btn-auth" id="saveProfileBtn">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wishlist Tab -->
+                <div class="customer-tab-content" id="wishlistTab">
+                    <div class="wishlist-empty">
+                        <i class="fas fa-heart"></i>
+                        <p>Your wishlist is empty</p>
+                        <small>Browse products and add your favorites!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="success-overlay" id="orderSuccessModal" style="display:none;">
+        <div class="success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for shopping with Wildball</p>
+            <div class="success-details" id="successDetails"></div>
+            <button class="btn-auth" id="successCloseBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script_Version2.js"></script>
+    <script>
+    // SPA-style instant navigation — no page reload
+    (function() {
+        var cache = {};
+        // Eagerly prefetch known pages
+        ['contact.html','index_Version2.html','about.html','products.html'].forEach(function(url) {
+            fetch(url, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[url]=html;}).catch(function(){});
+        });
+        // Hover prefetch
+        document.addEventListener('mouseover', function(e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+            var base = href.split('#')[0];
+            if (!base || cache[base]) return;
+            if (base.includes('://') && !base.includes(window.location.host)) return;
+            fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[base]=html;}).catch(function(){});
+        });
+        // Click handler
+        document.addEventListener('click', function(e) {
+            var link = e.target.closest('a[href]');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href) return;
+            if (href.startsWith('#') || href.startsWith('javascript') || link.target === '_blank') return;
+            if (href.includes('://') && !href.includes(window.location.host)) return;
+            e.preventDefault();
+            var base = href.split('#')[0];
+            var hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+            function swapPage(html) {
+                // Clear stale global refs from previous script execution
+                delete window.openProductsPage;
+                delete window.closeProductsPage;
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(html, 'text/html');
+                document.title = doc.title;
+                // Sync head styles: remove old injected, add new
+                document.querySelectorAll('style[data-spa-injected]').forEach(function(s){s.remove();});
+                doc.head.querySelectorAll('style').forEach(function(s){
+                    var ns = document.createElement('style');
+                    ns.textContent = s.textContent;
+                    ns.setAttribute('data-spa-injected','1');
+                    document.head.appendChild(ns);
+                });
+                document.body.innerHTML = doc.body.innerHTML;
+                document.body.className = doc.body.className;
+                // Copy theme
+                var newTheme = doc.documentElement.getAttribute('data-theme');
+                if (newTheme) document.documentElement.setAttribute('data-theme', newTheme);
+                // Apply saved theme
+                var saved = localStorage.getItem('wildball-theme');
+                if (saved) document.documentElement.setAttribute('data-theme', saved);
+                // Update URL BEFORE re-running scripts so hash detection works
+                history.pushState(null, document.title, href);
+                // Re-run scripts — load external scripts synchronously via fetch
+                var scripts = Array.from(document.body.querySelectorAll('script'));
+                var scriptPromises = [];
+                scripts.forEach(function(old) {
+                    if (old.src) {
+                        var srcUrl = old.getAttribute('src');
+                        scriptPromises.push({type:'external', src: srcUrl, el: old});
+                    } else {
+                        scriptPromises.push({type:'inline', code: old.textContent, el: old});
+                    }
+                });
+                function runScriptsSequentially(list, idx, onDone) {
+                    if (idx >= list.length) { if (onDone) onDone(); return; }
+                    var item = list[idx];
+                    var s = document.createElement('script');
+                    if (item.type === 'external') {
+                        s.src = item.src;
+                        s.onload = function() { runScriptsSequentially(list, idx + 1, onDone); };
+                        s.onerror = function() { runScriptsSequentially(list, idx + 1, onDone); };
+                        item.el.parentNode.replaceChild(s, item.el);
+                    } else {
+                        s.textContent = item.code;
+                        item.el.parentNode.replaceChild(s, item.el);
+                        runScriptsSequentially(list, idx + 1, onDone);
+                    }
+                }
+                runScriptsSequentially(scriptPromises, 0, function() {
+                    // All scripts loaded — handle hash/scroll
+                    if (hash === '#shop') {
+                        if (typeof window.openProductsPage === 'function') {
+                            window.openProductsPage();
+                        }
+                    } else if (hash) {
+                        var el = document.querySelector(hash);
+                        if (el) el.scrollIntoView({behavior:'smooth'});
+                    } else {
+                        window.scrollTo(0, 0);
+                    }
+                });
+            }
+            if (cache[base]) {
+                swapPage(cache[base]);
+            } else {
+                fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
+                    cache[base] = html;
+                    swapPage(html);
+                }).catch(function(){ window.location.href = href; });
+            }
+        });
+        // Handle back/forward
+        window.addEventListener('popstate', function() {
+            var path = window.location.pathname.split('/').pop() || 'index_Version2.html';
+            if (cache[path]) {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(cache[path], 'text/html');
+                document.title = doc.title;
+                document.querySelectorAll('style[data-spa-injected]').forEach(function(s){s.remove();});
+                doc.head.querySelectorAll('style').forEach(function(s){
+                    var ns = document.createElement('style');
+                    ns.textContent = s.textContent;
+                    ns.setAttribute('data-spa-injected','1');
+                    document.head.appendChild(ns);
+                });
+                document.body.innerHTML = doc.body.innerHTML;
+                var saved = localStorage.getItem('wildball-theme');
+                if (saved) document.documentElement.setAttribute('data-theme', saved);
+                var scripts2 = Array.from(document.body.querySelectorAll('script'));
+                var scriptList2 = [];
+                scripts2.forEach(function(old) {
+                    if (old.src) {
+                        scriptList2.push({type:'external', src: old.getAttribute('src'), el: old});
+                    } else {
+                        scriptList2.push({type:'inline', code: old.textContent, el: old});
+                    }
+                });
+                function runScripts2(list, idx, onDone) {
+                    if (idx >= list.length) { if (onDone) onDone(); return; }
+                    var item = list[idx];
+                    var s = document.createElement('script');
+                    if (item.type === 'external') {
+                        s.src = item.src;
+                        s.onload = function() { runScripts2(list, idx + 1, onDone); };
+                        s.onerror = function() { runScripts2(list, idx + 1, onDone); };
+                        item.el.parentNode.replaceChild(s, item.el);
+                    } else {
+                        s.textContent = item.code;
+                        item.el.parentNode.replaceChild(s, item.el);
+                        runScripts2(list, idx + 1, onDone);
+                    }
+                }
+                runScripts2(scriptList2, 0, function() {
+                    if (window.location.hash === '#shop') {
+                        if (typeof window.openProductsPage === 'function') {
+                            window.openProductsPage();
+                        }
+                    } else {
+                        window.scrollTo(0, 0);
+                    }
+                });
+            } else {
+                window.location.reload();
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

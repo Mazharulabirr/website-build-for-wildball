@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Wildball</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="prefetch" href="index_Version2.html">
+    <link rel="prefetch" href="styles_Version2.css">
+    <link rel="stylesheet" href="styles_Version2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Contact Page Specific */
+        .contact-hero {
+            margin-top: 80px;
+            padding: 80px 20px 50px;
+            background: #1A0A04;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.3s forwards;
+        }
+
+        .contact-hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.15rem;
+            max-width: 550px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        .contact-hero .breadcrumb {
+            margin-top: 1.5rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: heroFadeInUp 0.8s ease 0.8s forwards;
+        }
+
+        .contact-hero .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-hero .breadcrumb a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Main Contact Area */
+        .contact-main {
+            padding: 80px 20px;
+            background: var(--body-bg);
+        }
+
+        .contact-main .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 3rem;
+        }
+
+        /* Contact Info Side */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--card-border);
+            transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        .contact-info-card:nth-child(1) { animation-delay: 0.2s; }
+        .contact-info-card:nth-child(2) { animation-delay: 0.4s; }
+        .contact-info-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.15);
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            background: linear-gradient(135deg, #FF8C00, #FF9F1C);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .contact-info-card h4 {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-info-card p {
+            color: var(--muted-text);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* Working Hours */
+        .contact-hours {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--card-border);
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInLeft 0.6s ease 0.8s forwards;
+        }
+
+        .contact-hours h4 {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .contact-hours h4 i {
+            color: var(--primary-color);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--muted-text);
+            font-size: 0.92rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        /* Social Links */
+        .contact-socials {
+            display: flex;
+            gap: 1rem;
+            padding-top: 0.8rem;
+            opacity: 0;
+            animation: heroFadeInUp 0.6s ease 1s forwards;
+        }
+
+        .contact-socials a {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 50%;
+            color: var(--dark-text);
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-socials a:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.35);
+        }
+
+        /* Contact Form Side */
+        .contact-form-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            opacity: 0;
+            transform: translateX(30px);
+            animation: slideInRight 0.7s ease 0.3s forwards;
+        }
+
+        @keyframes slideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .contact-form-container h3 {
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-form-container .form-desc {
+            color: var(--muted-text);
+            font-size: 0.92rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg, var(--light-bg));
+            border: 2px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.15);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--muted-text);
+            opacity: 0.6;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .btn-contact-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 36px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-contact-submit:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-contact-submit i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-contact-submit:hover i {
+            transform: translateX(5px);
+        }
+
+        .btn-contact-submit.sent {
+            background: #28a745;
+        }
+
+        /* Map Section */
+        .contact-map {
+            padding: 0 20px 80px;
+            background: var(--body-bg);
+        }
+
+        .contact-map .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .map-wrapper {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 2px solid var(--card-border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            height: 350px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--muted-text);
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .map-placeholder p {
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .contact-form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index_Version2.html" class="logo" id="logoLink" style="text-decoration:none;">
+                <i class="fas fa-basketball"></i>
+                <span>WILDBALL</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index_Version2.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Cart Icon -->
+                <button class="btn-cart-icon" id="cartIconBtn" title="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <!-- Login/Profile Button -->
+                <div class="auth-btn-wrapper" id="authBtnWrapper">
+                    <button class="btn-login" id="loginBtn"><i class="fas fa-user"></i> Login</button>
+                </div>
+                <!-- User Profile (shown when logged in) -->
+                <div class="user-profile-btn" id="userProfileBtn" style="display:none;">
+                    <button class="btn-user" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userDisplayName">User</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header" id="dropdownHeader">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <p class="dropdown-name" id="dropdownName">User</p>
+                                <p class="dropdown-role" id="dropdownRole">Customer</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="index_Version2.html" class="dropdown-item" id="dashboardLink" style="display:none;">
+                            <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                        </a>
+                        <a href="index_Version2.html" class="dropdown-item" id="ordersLink">
+                            <i class="fas fa-shopping-bag"></i> My Orders
+                        </a>
+                        <a href="#" class="dropdown-item" id="settingsLink">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item logout-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun theme-toggle-icon sun-icon"></i>
+                    <i class="fas fa-moon theme-toggle-icon moon-icon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <canvas id="contactParticles"></canvas>
+        <div class="contact-hero-content">
+            <h1>Contact Us</h1>
+            <p>Have a question or want to collaborate? We're here to help you elevate your game.</p>
+            <div class="breadcrumb">
+                <a href="index_Version2.html">Home</a> &nbsp;/&nbsp; Contact
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact -->
+    <section class="contact-main">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Left: Info -->
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>123 Basketball Avenue<br>Los Angeles, CA 90001</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@wildball.com<br>support@wildball.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-4567<br>+1 (555) 765-4321</p>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="contact-hours">
+                        <h4><i class="fas fa-clock"></i> Working Hours</h4>
+                        <div class="hours-row">
+                            <span class="day">Monday - Friday</span>
+                            <span>9:00 AM — 6:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Saturday</span>
+                            <span>10:00 AM — 4:00 PM</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="day">Sunday</span>
+                            <span>Closed</span>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="contact-socials">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form-container">
+                    <h3>Send Us a Message</h3>
+                    <p class="form-desc">Fill out the form below and we'll get back to you within 24 hours.</p>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPhone">Phone (Optional)</label>
+                                <input type="tel" id="contactPhone" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactTopic">Topic</label>
+                                <select id="contactTopic">
+                                    <option value="">Select a topic</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="order">Order Support</option>
+                                    <option value="product">Product Question</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" placeholder="How can we help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="6" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-contact-submit">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="contact-map">
+        <div class="container">
+            <div class="map-wrapper">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>123 Basketball Avenue, Los Angeles, CA 90001</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Wildball</h3>
+                    <p>Premium basketball gear for champions</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index_Version2.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@wildball.com</p>
+                    <p>Phone: 1-800-WILDBALL</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wildball. All rights reserved.</p>
+                <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;">Developed by Mazharul Abir</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        (function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (!themeToggle) return;
+            const savedTheme = localStorage.getItem('wildball-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            themeToggle.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('wildball-theme', next);
+            });
+        })();
+
+        // Hamburger
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('mobile-open');
+            hamburger.classList.toggle('active');
+        });
+
+        // Contact Form
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('.btn-contact-submit');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+            btn.classList.add('sent');
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.innerHTML = origHTML;
+                btn.classList.remove('sent');
+                btn.disabled = false;
+                contactForm.reset();
+            }, 3000);
+        });
+
+        // Particles on Contact Hero
+        (function() {
+            const canvas = document.getElementById('contactParticles');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const hero = document.querySelector('.contact-hero');
+            let particles = [];
+
+            function resize() {
+                canvas.width = hero.offsetWidth;
+                canvas.height = hero.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.12;
+                    this.speedY = (Math.random() - 0.5) * 0.12;
+                    this.opacity = Math.random() * 0.5 + 0.1;
+                    this.fadeSpeed = Math.random() * 0.001 + 0.0005;
+                    this.growing = Math.random() > 0.5;
+                    const colors = [[255,140,0],[255,159,28],[255,179,71],[255,200,120],[255,255,255]];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.growing) { this.opacity += this.fadeSpeed; if (this.opacity >= 0.6) this.growing = false; }
+                    else { this.opacity -= this.fadeSpeed; if (this.opacity <= 0.05) this.growing = true; }
+                    if (this.x < -5) this.x = canvas.width + 5;
+                    if (this.x > canvas.width + 5) this.x = -5;
+                    if (this.y < -5) this.y = canvas.height + 5;
+                    if (this.y > canvas.height + 5) this.y = -5;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${this.color[0]},${this.color[1]},${this.color[2]},${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            const count = Math.min(60, Math.floor(canvas.width * canvas.height / 10000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+
+            function drawLines() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(255,140,0,${(1 - dist/120) * 0.12})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                drawLines();
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Auth state & Cart count sync from localStorage
+        (function() {
+            // Cart count
+            function updateCartCount() {
+                const cart = JSON.parse(localStorage.getItem('wildball-cart') || '[]');
+                const total = cart.reduce((s, i) => s + (i.qty || 1), 0);
+                const el = document.getElementById('cartCount');
+                if (el) el.textContent = total;
+            }
+            updateCartCount();
+
+            // Cart icon -> go to main page
+            const cartBtn = document.getElementById('cartIconBtn');
+            if (cartBtn) cartBtn.addEventListener('click', () => {
+                window.location.href = 'index_Version2.html#cart';
+            });
+
+            // Auth state
+            const currentUser = JSON.parse(localStorage.getItem('wildball-current-user') || 'null');
+            const authWrapper = document.getElementById('authBtnWrapper');
+            const profileBtn = document.getElementById('userProfileBtn');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (currentUser) {
+                if (authWrapper) authWrapper.style.display = 'none';
+                if (profileBtn) profileBtn.style.display = 'flex';
+                document.getElementById('userDisplayName').textContent = currentUser.name || 'User';
+                document.getElementById('dropdownName').textContent = currentUser.name || 'User';
+                document.getElementById('dropdownRole').textContent = currentUser.role === 'admin' ? 'Admin' : 'Customer';
+                if (currentUser.role === 'admin') {
+                    const dl = document.getElementById('dashboardLink');
+                    if (dl) dl.style.display = 'flex';
+                }
+            }
+
+            // Login button -> go to main page login
+            if (loginBtn) loginBtn.addEventListener('click', () => {
+                window.location.href = 'index_Version2.html#login';
+            });
+
+            // User menu toggle
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            if (userMenuBtn && userDropdown) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('show');
+                });
+                document.addEventListener('click', () => {
+                    userDropdown.classList.remove('show');
+                });
+            }
+
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('wildball-current-user');
+                window.location.reload();
+            });
+        })();
+
+        // SPA-style instant navigation — no page reload
+        (function() {
+            var cache = {};
+            ['contact.html','index_Version2.html','about.html','products.html'].forEach(function(url) {
+                fetch(url, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[url]=html;}).catch(function(){});
+            });
+            document.addEventListener('mouseover', function(e) {
+                var link = e.target.closest('a[href]');
+                if (!link) return;
+                var href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('javascript')) return;
+                var base = href.split('#')[0];
+                if (!base || cache[base]) return;
+                if (base.includes('://') && !base.includes(window.location.host)) return;
+                fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){cache[base]=html;}).catch(function(){});
+            });
+            document.addEventListener('click', function(e) {
+                var link = e.target.closest('a[href]');
+                if (!link) return;
+                var href = link.getAttribute('href');
+                if (!href) return;
+                if (href.startsWith('#') || href.startsWith('javascript') || link.target === '_blank') return;
+                if (href.includes('://') && !href.includes(window.location.host)) return;
+                e.preventDefault();
+                var base = href.split('#')[0];
+                var hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+                function swapPage(html) {
+                    // Clear stale global refs from previous script execution
+                    delete window.openProductsPage;
+                    delete window.closeProductsPage;
+                    var parser = new DOMParser();
+                    var doc = parser.parseFromString(html, 'text/html');
+                    document.title = doc.title;
+                    document.querySelectorAll('style[data-spa-injected]').forEach(function(s){s.remove();});
+                    doc.head.querySelectorAll('style').forEach(function(s){
+                        var ns = document.createElement('style');
+                        ns.textContent = s.textContent;
+                        ns.setAttribute('data-spa-injected','1');
+                        document.head.appendChild(ns);
+                    });
+                    document.body.innerHTML = doc.body.innerHTML;
+                    document.body.className = doc.body.className;
+                    var saved = localStorage.getItem('wildball-theme');
+                    if (saved) document.documentElement.setAttribute('data-theme', saved);
+                    // Update URL BEFORE re-running scripts so hash detection works
+                    history.pushState(null, document.title, href);
+                    var scripts = Array.from(document.body.querySelectorAll('script'));
+                    var scriptList = [];
+                    scripts.forEach(function(old) {
+                        if (old.src) {
+                            scriptList.push({type:'external', src: old.getAttribute('src'), el: old});
+                        } else {
+                            scriptList.push({type:'inline', code: old.textContent, el: old});
+                        }
+                    });
+                    function runScriptsSeq(list, idx, onDone) {
+                        if (idx >= list.length) { if (onDone) onDone(); return; }
+                        var item = list[idx];
+                        var s = document.createElement('script');
+                        if (item.type === 'external') {
+                            s.src = item.src;
+                            s.onload = function() { runScriptsSeq(list, idx + 1, onDone); };
+                            s.onerror = function() { runScriptsSeq(list, idx + 1, onDone); };
+                            item.el.parentNode.replaceChild(s, item.el);
+                        } else {
+                            s.textContent = item.code;
+                            item.el.parentNode.replaceChild(s, item.el);
+                            runScriptsSeq(list, idx + 1, onDone);
+                        }
+                    }
+                    runScriptsSeq(scriptList, 0, function() {
+                        if (hash === '#shop') {
+                            if (typeof window.openProductsPage === 'function') {
+                                window.openProductsPage();
+                            }
+                        } else if (hash) {
+                            var el = document.querySelector(hash);
+                            if (el) el.scrollIntoView({behavior:'smooth'});
+                        } else {
+                            window.scrollTo(0, 0);
+                        }
+                    });
+                }
+                if (cache[base]) {
+                    swapPage(cache[base]);
+                } else {
+                    fetch(base, {credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){
+                        cache[base] = html;
+                        swapPage(html);
+                    }).catch(function(){ window.location.href = href; });
+                }
+            });
+            window.addEventListener('popstate', function() {
+                var path = window.location.pathname.split('/').pop() || 'index_Version2.html';
+                if (cache[path]) {
+                    var parser = new DOMParser();
+                    var doc = parser.parseFromString(cache[path], 'text/html');
+                    document.title = doc.title;
+                    document.querySelectorAll('style[data-spa-injected]').forEach(function(s){s.remove();});
+                    doc.head.querySelectorAll('style').forEach(function(s){
+                        var ns = document.createElement('style');
+                        ns.textContent = s.textContent;
+                        ns.setAttribute('data-spa-injected','1');
+                        document.head.appendChild(ns);
+                    });
+                    document.body.innerHTML = doc.body.innerHTML;
+                    var saved = localStorage.getItem('wildball-theme');
+                    if (saved) document.documentElement.setAttribute('data-theme', saved);
+                    var scripts2 = Array.from(document.body.querySelectorAll('script'));
+                    var scriptList2 = [];
+                    scripts2.forEach(function(old) {
+                        if (old.src) {
+                            scriptList2.push({type:'external', src: old.getAttribute('src'), el: old});
+                        } else {
+                            scriptList2.push({type:'inline', code: old.textContent, el: old});
+                        }
+                    });
+                    function runScriptsSeq2(list, idx, onDone) {
+                        if (idx >= list.length) { if (onDone) onDone(); return; }
+                        var item = list[idx];
+                        var s = document.createElement('script');
+                        if (item.type === 'external') {
+                            s.src = item.src;
+                            s.onload = function() { runScriptsSeq2(list, idx + 1, onDone); };
+                            s.onerror = function() { runScriptsSeq2(list, idx + 1, onDone); };
+                            item.el.parentNode.replaceChild(s, item.el);
+                        } else {
+                            s.textContent = item.code;
+                            item.el.parentNode.replaceChild(s, item.el);
+                            runScriptsSeq2(list, idx + 1, onDone);
+                        }
+                    }
+                    runScriptsSeq2(scriptList2, 0, function() {
+                        if (window.location.hash === '#shop') {
+                            if (typeof window.openProductsPage === 'function') {
+                                window.openProductsPage();
+                            }
+                        } else {
+                            window.scrollTo(0, 0);
+                        }
+                    });
+                } else {
+                    window.location.reload();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
